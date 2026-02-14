@@ -1,0 +1,17 @@
+public Vehicle VehicleFactory()
+{
+    Vehicle createVehicle (String type)
+    {
+        // new Car();
+
+    }
+}
+
+// Main logic
+
+We want a car
+
+call factory
+
+VehicleFactory v1 = new VehicleFactory();
+Car c1 = v1.createVehicle("Car")

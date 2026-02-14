@@ -1,0 +1,28 @@
+public class Car {
+    int tyres;
+    string color;
+    bool sunroof;
+    string type;
+    Car (CarBuilder builderCar) {
+        this.tyres = builderCar.tyres;
+        ...
+    }
+    public static CarBuilder {
+
+    private int tyres = 4;
+    private string color = "BLACK";
+    private bool sunroof = false;
+    private string type = "SPORTS";
+
+    public CarBuilder setTyres(int tyres){
+        this.tyres = tyres;
+        return this;
+    }
+    ...
+
+    public Car build()
+    {
+       Car newCar = new Car(this);
+       return newCar;
+    }
+}
