@@ -1,0 +1,37 @@
+Payments system -> CC, Cash, Stripe, Apple Pay, GPay
+
+Payment Strategy Interface which has a method called processPayment
+
+All the concrete strategies implement the interface
+
+then we have a paymentProcessor which accepts a paymentStrategy variable, and then calls processPayment method.
+
+public interface PaymentStrategy {
+    void processPayment();
+}
+
+// Concrete strategy for credit card payment
+public class CreditCardPayment implements PaymentStrategy {
+  public void processPayment() {
+    System.out.println("Processing credit card payment...");
+  }
+}
+
+public class PaymentProcessor {
+  private PaymentStrategy paymentStrategy; // Reference to a payment strategy
+  // Constructor to set the payment strategy
+ public PaymentProcessor(PaymentStrategy paymentStrategy) {
+   this.paymentStrategy = paymentStrategy;
+  }
+
+  // Process payment using the current strategy
+  public void processPayment() {
+    paymentStrategy
+        .processPayment(); // Delegate the payment processing to the strategy
+ }
+
+  // Dynamically change payment strategy at runtime
+  public void setPaymentStrategy(PaymentStrategy paymentStrategy) {
+    this.paymentStrategy = paymentStrategy;
+  }
+}

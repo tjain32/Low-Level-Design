@@ -1,0 +1,75 @@
+Solving the Problem Using the State Design Pattern 🛠️
+Let's refactor our traffic light system using the State Design Pattern. We'll create separate state classes for each color, each handling its own transition logic.
+Step-by-Step Code Implementation:
+1. State Interface 📝
+First, define a State interface that outlines the behavior for each state.
+Java
+// State Interface
+interface TrafficLightState {
+    void next(TrafficLightContext context);
+    String getColor();
+}
+
+2. Concrete States 🌈
+Next, implement concrete state classes for each traffic light color: RedState, GreenState, and YellowState.
+Java
+// Concrete State: Red
+class RedState implements TrafficLightState {
+  @Override
+  public void next(TrafficLightContext context) {
+    System.out.println("Switching from RED to GREEN. Cars go!");
+    context.setState(new GreenState());
+  }
+  @Override
+  public String getColor() {
+    return "RED";
+ }
+}
+
+// Concrete State: Green
+class GreenState implements TrafficLightState {
+  @Override
+  public void next(TrafficLightContext context) {
+    System.out.println("Switching from GREEN to YELLOW. Slow down!");
+    context.setState(new YellowState());
+ }
+  @Override
+  public String getColor() {
+   return "GREEN";
+  }
+}
+
+3. Context Class 🎭
+Create a Context class that maintains a reference to the current state and delegates state-specific behavior to the current state.
+Java
+// Context Class
+class TrafficLightContext {
+  private TrafficLightState currentState;
+  public TrafficLightContext() {
+    currentState = new RedState(); // Start with RED
+  }
+  public void setState(TrafficLightState state) {
+    this.currentState = state;
+  }
+  public void next() {
+    currentState.next(this);
+  }
+  public String getColor() {
+    return currentState.getColor();
+ }
+}
+
+4. Driver Code 🏁
+Finally, set up the traffic light system and simulate state transitions.
+Java
+// Driver Class
+public class TrafficLightTest {
+  public static void main(String[] args) {
+   TrafficLightContext trafficLight = new TrafficLightContext();
+    trafficLight.next(); // RED -> GREEN
+    trafficLight.next(); // GREEN -> YELLOW
+    trafficLight.next(); // YELLOW -> RED
+    trafficLight.next(); // RED -> GREEN
+    // Adding new states like BLINKING or MAINTENANCE is easy now
+  }
+}

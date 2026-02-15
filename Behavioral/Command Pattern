@@ -1,0 +1,55 @@
+How Does the Command Pattern Work? 🧑‍🏫
+We’ll start by defining a Command interface that every command will implement.
+Each specific command (like turning the TV on or changing the channel) will be represented by a class that implements this interface.
+The RemoteControl class will only hold references to these command objects, and when a button is pressed, it will execute the corresponding command.
+
+public interface Command {
+  void execute(); // Executes the command
+}
+
+public class AdjustVolumeCommand implements Command {
+  private TV tv;
+  private int volume;
+  public AdjustVolumeCommand(TV tv, int volume) {
+    this.tv = tv;
+    this.volume = volume;
+  }
+  @Override
+  public void execute() {
+    tv.adjustVolume(volume);
+  }
+}
+
+public class TV {
+  public void turnOn() {
+    System.out.println("TV is ON");
+  }
+  public void turnOff() {
+    System.out.println("TV is OFF");
+  }
+  public void changeChannel(int channel) {
+     System.out.println("Channel changed to " + channel);
+   }
+  public void adjustVolume(int volume) {
+     System.out.println("Volume set to " + volume);
+   }
+ }
+public class Main {
+  public static void main(String[] args) {
+    TV tv = new TV();
+    // Create commands
+    Command turnOn = new TurnOnCommand(tv);
+    Command turnOff = new TurnOffCommand(tv);
+    Command changeChannel = new ChangeChannelCommand(tv, 5);
+    Command adjustVolume = new AdjustVolumeCommand(tv, 20);
+    // Create remote control
+    RemoteControl remote = new RemoteControl();
+    remote.setOnCommand(turnOn);
+    remote.setOffCommand(turnOff);
+    remote.pressOnButton(); // Turn on the TV
+    remote.pressOffButton(); // Turn off the TV
+    // Execute other commands
+    changeChannel.execute(); // Change the channel
+    adjustVolume.execute(); // Adjust the volume
+  }
+}
